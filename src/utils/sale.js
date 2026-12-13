@@ -53,3 +53,12 @@ export function getCartPricing(items = []) {
     percent,
   };
 }
+export function getPricing(price) {
+  const original = Number(price) || 0;
+  if (!isSaleOn() || original <= 0) {
+    return { original, final: original, discounted: false, percent: 0 };
+  }
+  const percent = original >= SALE_TIER_THRESHOLD ? SALE_PERCENT_ABOVE : SALE_PERCENT_BELOW;
+  const final = Math.round((original * (100 - percent)) / 100);
+  return { original, final, discounted: final < original, percent };
+}
