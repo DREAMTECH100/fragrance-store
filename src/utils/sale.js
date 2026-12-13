@@ -1,4 +1,4 @@
-export const SALE_ACTIVE = true;
+export const SALE_ACTIVE = false;
 export const SALE_ENDS_AT = new Date("2027-01-01T00:00:00+01:00");
 export const SALE_TIER_THRESHOLD = 1000000;
 export const SALE_PERCENT_BELOW = 5;
